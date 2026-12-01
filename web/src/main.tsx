@@ -8,6 +8,8 @@ import '@fontsource/inter/400-italic.css'
 import '@fontsource/inter/600.css' // bold lead-ins in the report
 import { Component, lazy, StrictMode, Suspense, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { Analytics } from '@vercel/analytics/react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import { About } from './pages/About'
 import { Changelog } from './pages/Changelog'
 import { Highlights } from './pages/Highlights'
@@ -87,5 +89,7 @@ function Site() {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Site />
+    <Analytics />
+    <SpeedInsights />
   </StrictMode>,
 )
