@@ -59,7 +59,7 @@ export default function App({ path = '/watch' }: { path?: string }) {
           </div>
           <div className="hud-s hud-side flex flex-col gap-2 justify-self-end [grid-area:side]">
             <Scorecard />
-            <div className="pointer-events-auto">
+            <div className="pointer-events-auto flex min-h-0 flex-col">
               {learning && !meter ? <LearningPanel onShowMeter={() => setMeter(true)} /> : <DamageMeter />}
               {learning && meter && (
                 <button onClick={() => setMeter(false)} className="mt-1 w-full text-right text-meta text-fg-faint transition-colors hover:text-fg">Show learning</button>

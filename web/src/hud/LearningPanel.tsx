@@ -88,7 +88,7 @@ export function LearningPanel({ onShowMeter }: { onShowMeter: () => void }) {
   const beforeSet = new Set(shownBefore.split('\n').map((l) => l.trim()).filter(Boolean))
 
   return (
-    <div className="card scroll-fade max-h-[calc(100vh-540px)] min-h-[200px] w-[272px] overflow-y-auto">
+    <div className="card scroll-fade max-h-[560px] min-h-[140px] w-[272px] overflow-y-auto">
       <div className="flex items-center justify-between px-3 pt-2">
         <span className="label">Learning</span>
         <button onClick={onShowMeter} className="text-meta text-fg-faint transition-colors hover:text-fg">Show meter</button>
