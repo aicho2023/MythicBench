@@ -45,6 +45,19 @@ body {
 @media (max-height: 840px), (max-width: 1380px) { :root { --hud: 0.86; } }
 .hud-s { zoom: var(--hud); }
 
+/*
+ * Short screens (most laptops once the browser's own bars are counted). Inside a
+ * zoomed element Chrome scales vh too, so these heights are written in screen
+ * pixels and divided by --hud. --hud-bottom is what the bottom row leaves free
+ * at the bottom of the screen under the side columns.
+ */
+:root { --hud-bottom: 16px; }
+@media (max-width: 1179px) { :root { --hud-bottom: 110px; } }
+/* Scorecard and learning stop above the bottom row; learning scrolls within what is left. */
+.hud-side { max-height: calc((100vh - 72px - var(--hud-bottom)) / var(--hud)); }
+/* Party chat fills the gap between the party frames (about 402px tall) and the bottom row, up to 200px. */
+.chat-h { max-height: min(200px, calc((100vh - 84px - var(--hud-bottom)) / var(--hud) - 444px)); }
+
 /* Top: party | raid warnings (the `boss` area) | scorecard. Below 1024px the warnings take their own row. */
 .hud-top {
   display: grid;

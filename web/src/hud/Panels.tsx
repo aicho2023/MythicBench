@@ -290,7 +290,7 @@ export function DecisionLog() {
           : <span className="text-meta text-fg-faint">Click a row to rewind</span>}
       </div>
       {shown.length === 0 && <div className="px-3 py-2 text-[12px] text-fg-faint">{view === 'chat' ? 'Nobody has said anything yet' : 'Nothing yet, waiting for the pull'}</div>}
-      <div className={view === 'chat' ? 'scroll-fade max-h-[min(200px,calc(100vh-640px))] min-h-[90px] overflow-y-auto' : ''}>
+      <div className={view === 'chat' ? 'scroll-fade chat-h min-h-[90px] overflow-y-auto' : ''}>
       {shown.map((r) => (
         <div key={r.key} className="group relative">
         <button
